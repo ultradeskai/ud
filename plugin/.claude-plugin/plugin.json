@@ -1,0 +1,19 @@
+{
+  "name": "ultradesk",
+  "version": "1.0.1",
+  "description": "Skill and command to list your UltraDesk PCs, open remote control, and capture screens. Register the MCP server with `ud mcp install --claude-code`.",
+  "author": {
+    "name": "UltraDesk dev team",
+    "url": "https://ultradeskai.com"
+  },
+  "homepage": "https://github.com/ultradeskai/ud",
+  "repository": "https://github.com/ultradeskai/ud",
+  "license": "Apache-2.0",
+  "keywords": [
+    "remote-desktop",
+    "remote-control",
+    "screenshot",
+    "ultradesk",
+    "mcp"
+  ]
+}
