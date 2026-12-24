@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Official Rsupport UltraDesk marketplace with tools for reaching your remote PCs from AI agents.",
-    "version": "1.0.1"
+    "version": "1.0.2"
   },
   "plugins": [
     {
       "name": "ultradesk",
       "source": "./plugin",
       "description": "Skill and command to list your UltraDesk PCs, open remote control, and capture screens. Register the MCP server with `ud mcp install --claude-code`.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "Apache-2.0",
       "homepage": "https://github.com/ultradeskai/ud",
       "keywords": [

@@ -64,7 +64,7 @@ Screenshots can contain sensitive information. The remote PC shows a notificatio
 - Windows and macOS are supported. Linux is not supported.
 - With a Windows roaming profile, your sign-in information can move with the profile to other PCs.
 - A settings lock file left behind when `ud` ends abnormally is not removed automatically. Connections keep working, but `ud` prints a warning (`Could not save the recent connection record (the connection is fine): …`) and the recent-connection order stops updating. When no other `ud` is running, delete the lock file named in the warning.
-- Security fixes are provided as 1.0.x releases.
+- Security fixes, and fixes for problems that block installation or sign-in, are provided as 1.0.x releases.
 
 ## 한국어
 
@@ -166,7 +166,7 @@ claude plugin update ultradesk@ultradeskai
 - 지원 OS 는 Windows 와 macOS 입니다. Linux 는 지원하지 않습니다.
 - Windows 로밍 프로필을 쓰면 로그인 정보가 프로필을 따라 다른 PC 로 옮겨질 수 있습니다.
 - 비정상 종료로 남은 설정 잠금 파일은 자동으로 치우지 않습니다. 연결은 계속되지만 「최근 연결 기록 실패(연결은 정상): … 잠금 대기 시간이 지났습니다」 경고가 나오고 최근 연결 순서가 갱신되지 않습니다. 다른 `ud` 가 돌고 있지 않을 때 경고에 나온 잠금 파일을 지우면 됩니다.
-- 보안 수정은 1.0.x 판으로 제공합니다.
+- 보안 수정과 설치 · 로그인을 막는 문제의 수정은 1.0.x 판으로 제공합니다.
 
 ## Privacy Policy
 

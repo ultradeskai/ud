@@ -2,6 +2,36 @@
 
 `ud`(UltraDesk CLI + MCP 서버)의 판별 변경 사항입니다. 사용자가 느끼는 변화만 적습니다.
 
+## 1.0.2
+
+Windows 일부 환경에서 설치 안내대로 해도 `ud`를 쓸 수 없던 문제를 고친 판입니다. 1.0.x에서는 보안 수정과 설치 · 로그인을 막는 문제의 수정을 제공합니다.
+
+### 1.0.2에서 고친 점
+
+- Windows 일부 환경에서 설치 안내대로 해도 `ud mcp install` · `ud login`이 되지 않던 문제를 고쳤습니다.
+- 보안과 안정성을 개선했습니다.
+
+### 1.0.1에서 올리는 경우
+
+- 쓰는 앱(Claude Code · Codex 등)을 끝내고 `npm install -g @ultradeskai/ud@latest`로 올린 뒤, 쓰는 앱의 `ud mcp install` 명령을 한 번 더 실행하고 앱을 다시 켜세요. 등록이 이미 맞으면 「이미 등록돼 있습니다」라고 알리고 그대로 둡니다. 이미 로그인한 PC는 다시 로그인하지 않아도 되고, 설정과 별칭도 그대로 남습니다.
+- 1.0.1에서 `ud login`이 실패했던 PC는 올린 뒤 `ud login`을 다시 실행하세요.
+- Claude Desktop 확장은 자동으로 업데이트되지 않습니다. ultradeskai.com 다운로드에 1.0.2가 올라오면 새 `ud-1.0.2-node.mcpb`를 받아 다시 설치하고 Claude Desktop을 다시 시작하세요.
+
+### English
+
+1.0.2 fixes a problem where `ud` could not be used in some Windows environments even after following the install steps. 1.0.x releases provide security fixes and fixes for problems that block installation or sign-in.
+
+Fixed in 1.0.2:
+
+- In some Windows environments, `ud mcp install` and `ud login` did not work even after following the install steps. This is fixed.
+- Security and stability improvements.
+
+Upgrading from 1.0.1:
+
+- Quit the apps you use, such as Claude Code and Codex, run `npm install -g @ultradeskai/ud@latest`, run `ud mcp install` once more with the flag for your app, then start the app again. If the registration is already up to date, `ud` says "Already registered" and leaves it as it is. You do not need to sign in again on a PC that is already signed in, and your settings and aliases are kept.
+- If `ud login` failed on 1.0.1, run `ud login` again after updating.
+- The Claude Desktop extension does not update itself. Once 1.0.2 is available on the ultradeskai.com download page, download the new `ud-1.0.2-node.mcpb`, install it again, and restart Claude Desktop.
+
 ## 1.0.1
 
 npm에 올리는 `ud`의 첫 정식판입니다. 1.0.0은 2026-12-16에 ultradeskai.com 다운로드에만 게시했고 npm에는 올리지 않았습니다. 앞서 0.2.18을 2026-12-02에 npm과 ultradeskai.com 다운로드에 게시했고, npm에서는 이후 발행을 취소했습니다. 아래 0.2.19 · 0.2.20 절의 변경을 모두 포함합니다. 1.0.1 뒤에는 보안 수정만 1.0.x로 제공합니다.

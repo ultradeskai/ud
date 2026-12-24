@@ -56,7 +56,7 @@ Run `ud login --no-browser` if you prefer to open the displayed address yourself
 
 On Windows, quit the Claude, Codex, and ChatGPT apps completely before you update or uninstall.
 
-Run `npm install -g @ultradeskai/ud@latest`. If you registered MCP through npx or changed where Node.js or `ud` is installed, register MCP again. If you use a 0.2.x Claude Code plugin with automatic MCP registration, follow the migration step under [MCP clients](#mcp-clients) before re-registering. For Claude Desktop, open the new `.mcpb`. Restart the app to use the update. The npm package includes release notes in `CHANGELOG.md`.
+Run `npm install -g @ultradeskai/ud@latest`, then run `ud mcp install` once more with the flag for the app you use. If the registration is already up to date, `ud` says "Already registered" and leaves it as it is. If you registered MCP through npx or changed where Node.js or `ud` is installed, this step is required. If you use a 0.2.x Claude Code plugin with automatic MCP registration, follow the migration step under [MCP clients](#mcp-clients) before re-registering. For Claude Desktop, open the new `.mcpb`. Restart the app to use the update. The npm package includes release notes in `CHANGELOG.md`.
 
 If `ud` does not start in Claude Code or Codex after you update Node.js with a version manager such as nvm, run `ud mcp install` again with the flag for that app, then restart the app.
 
@@ -134,6 +134,7 @@ The assistant passes your description to `ud`, which resolves the target PC. If 
 - **Windows reports that another `ud` is using the sign-in information** (`Another ud is using the sign-in information`). Close every `ud` running under this Windows account, including older versions, and Claude and Codex, which run the MCP server (`ud mcp serve`). Then retry. If it continues, run `ud doctor`: its keychain lock line shows whether the account's shared lock is available.
 - **A screenshot was saved but did not open.** Check the file at the reported path before opening it. On Windows, a shared or redirected folder can prevent automatic opening. Use `-o` for CLI captures to select a local folder under your user profile that only your account can change.
 - **Claude Code registration fails in a Windows project on a data drive.** Run `ud doctor` in the project to see which folder could not be verified. Use a project in a trusted local folder under your user profile, or run `ud mcp install --claude-code` from your user profile with `claude` on your PATH to register at user scope. Check the effective registration with `claude mcp get ultradesk` from your project. A project registration can take precedence.
+- **On Windows, `ud mcp install` stops and says the run folder cannot be trusted.** Update to `ud` 1.0.2 or later. If it still stops, check that `ud` is installed in the default location under your user folder.
 - **On Windows, `ud mcp install` says the owner or write permissions of the running `ud` cannot be trusted.** Other accounts can write to the folder that holds `ud`, which is common when npm's global folder is outside your user folder, such as directly under a drive. Installing again in the same place does not help. Move npm's global folder under your user folder. If a version manager such as nvm controls the global folder, do not change the prefix; reinstall the version manager under your user folder instead. In PowerShell, type `npm.cmd` and `ud.cmd` if running scripts is disabled.
   1. Run `npm config get prefix` and note the old folder.
   2. Remove `ud` from the old folder first: `npm uninstall -g @ultradeskai/ud`. After you change the prefix, npm no longer manages that copy.
@@ -158,7 +159,7 @@ The assistant passes your description to `ud`, which resolves the target PC. If 
 - The Claude Desktop extension cannot be used on networks that reach the internet only through a company proxy. See the proxy item under [Troubleshooting](#troubleshooting).
 - With a Windows roaming profile, your sign-in information can move with the profile to other PCs.
 - A settings lock file left behind when `ud` ends abnormally is not removed automatically. Connections keep working, but `ud` prints a warning (`Could not save the recent connection record (the connection is fine): …`) and the recent-connection order stops updating. When no other `ud` is running, delete the lock file named in the warning.
-- Security fixes are provided as 1.0.x releases.
+- Security fixes, and fixes for problems that block installation or sign-in, are provided as 1.0.x releases.
 
 ## Safety and privacy
 
@@ -271,7 +272,7 @@ Windows에서는 Claude · Codex · ChatGPT 앱을 완전히 끝낸 뒤 업데�
 npm install -g @ultradeskai/ud@latest
 ```
 
-이전에 `npx`로 `ud mcp install`을 실행했거나 Node 또는 `ud` 설치 위치를 바꿨다면, 새 버전에서 쓰는 앱에 다시 등록하세요.
+업데이트한 뒤 쓰는 앱의 `ud mcp install` 명령을 한 번 더 실행하세요. 등록이 이미 맞으면 「이미 등록돼 있습니다」라고 알리고 그대로 둡니다. 이전에 `npx`로 `ud mcp install`을 실행했거나 Node 또는 `ud` 설치 위치를 바꿨다면 이 단계가 꼭 필요합니다.
 0.2.x Claude Code 플러그인이 MCP 서버를 자동 등록했다면, 다시 등록하기 전에 [Claude Code 등록](#claude-code)의 전환 안내를 따르세요.
 Claude Desktop 확장은 새 `.mcpb`를 받아 다시 열면 됩니다. 업데이트를 적용하려면 쓰는 앱을 다시 시작하세요.
 바뀐 내용은 npm 꾸러미의 `CHANGELOG.md`에서 확인할 수 있습니다.
@@ -475,6 +476,7 @@ ChatGPT 데스크톱 앱도 이 명령으로 등록합니다. 등록한 뒤 앱�
 - **Windows에서 「다른 ud 가 로그인 정보를 쓰는 중입니다」라고 나옵니다.** 이 Windows 계정에서 실행 중인 `ud`(구판 포함)와 Claude · Codex(MCP 서버 `ud mcp serve`를 띄웁니다)를 모두 닫은 뒤 다시 시도하세요. 계속되면 `ud doctor`를 실행하세요. 「키체인 공통 잠금」 줄이 잠금을 얻을 수 있는지 보여 줍니다.
 - **스크린샷은 저장됐는데 열리지 않습니다.** 결과에 표시된 경로의 파일을 확인한 뒤 여세요. Windows에서는 공유 폴더나 다른 위치로 연결된 폴더에서 자동 열기가 제한될 수 있습니다. 터미널에서 캡처할 때 `-o`로 사용자 프로필 아래의 본인 계정만 변경할 수 있는 로컬 폴더를 지정하세요.
 - **Windows 데이터 드라이브의 프로젝트에서 Claude Code 등록이 실패합니다.** 프로젝트에서 `ud doctor`를 실행해 확인할 수 없었던 폴더를 찾으세요. 사용자 프로필 아래의 신뢰할 수 있는 로컬 폴더에서 프로젝트를 사용하거나, `claude`가 PATH에 있는 상태에서 사용자 프로필 폴더로 이동해 `ud mcp install --claude-code`를 실행하면 사용자 범위에 등록할 수 있습니다. 프로젝트에서 `claude mcp get ultradesk`를 실행해 실제 등록을 확인하세요. 프로젝트 등록이 우선할 수 있습니다.
+- **Windows에서 `ud mcp install`이 실행 폴더를 신뢰할 수 없다며 멈춥니다.** `ud` 1.0.2 이상으로 업데이트하세요. 그래도 멈추면 `ud`를 사용자 폴더 아래 기본 위치에 설치했는지 확인하세요.
 - **Windows에서 `ud mcp install`이 「실행 원본의 소유자·쓰기 권한을 신뢰할 수 없습니다」라고 합니다.** `ud`가 든 폴더에 다른 계정도 쓸 수 있다는 뜻입니다. npm 전역 폴더가 드라이브 바로 아래처럼 사용자 폴더 밖에 있을 때 흔합니다. 같은 자리에 다시 설치해도 풀리지 않으니 npm 전역 폴더를 사용자 폴더 아래로 옮기세요. nvm처럼 전역 폴더를 스스로 관리하는 도구를 쓰면 prefix를 바꾸지 말고 그 도구를 사용자 폴더 아래에 다시 설치하세요. PowerShell이 스크립트 실행을 막으면 `npm.cmd` · `ud.cmd`로 실행하세요.
   1. `npm config get prefix`로 옛 폴더를 확인해 적어 둡니다.
   2. 옛 폴더의 `ud`를 먼저 지웁니다: `npm uninstall -g @ultradeskai/ud`. prefix를 바꾼 뒤에는 npm이 옛 폴더의 `ud`를 지우지 못합니다.
@@ -494,7 +496,7 @@ ChatGPT 데스크톱 앱도 이 명령으로 등록합니다. 등록한 뒤 앱�
 - 회사 프록시를 거쳐야만 인터넷에 나가는 망에서는 Claude Desktop 확장을 쓸 수 없습니다(위 「Windows 에서」의 회사 프록시 안내 참고).
 - Windows 로밍 프로필을 쓰면 로그인 정보가 프로필을 따라 다른 PC 로 옮겨질 수 있습니다.
 - 비정상 종료로 남은 설정 잠금 파일은 자동으로 치우지 않습니다. 연결은 계속되지만 「최근 연결 기록 실패(연결은 정상): … 잠금 대기 시간이 지났습니다」 경고가 나오고 최근 연결 순서가 갱신되지 않습니다. 다른 `ud` 가 돌고 있지 않을 때 경고에 나온 잠금 파일을 지우면 됩니다.
-- 보안 수정은 1.0.x 판으로 제공합니다.
+- 보안 수정과 설치 · 로그인을 막는 문제의 수정은 1.0.x 판으로 제공합니다.
 
 ### 지원
 
